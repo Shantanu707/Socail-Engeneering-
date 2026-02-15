@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Engineering Presentation - Full Screen</title>
+    <style>
+        /* Remove scrollbars and set full screen */
+        body, html { 
+            margin: 0; 
+            padding: 0; 
+            height: 100%; 
+            width: 100%;
+            background: #020617; 
+            overflow: hidden; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            color: white; 
+            font-family: sans-serif; 
+        }
+
+        /* Background glow effect */
+        #viewer { 
+            width: 100%;
+            height: 100%;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            background: radial-gradient(circle, #1e293b 0%, #020617 100%); 
+        }
+
+        /* The Slide Box */
+        #slide-frame-container { 
+            width: 1280px; 
+            height: 720px; 
+            background: #000; 
+            transform-origin: center center; 
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8); 
+            position: relative;
+        }
+
+        iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+        }
+
+        /* Small invisible overlay to prevent clicks from stealing focus from the keyboard */
+        #focus-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="viewer">
+        <div id="slide-frame-container">
+            <div id="focus-overlay"></div>
+            <iframe id="slide-viewport" src="slides/slide1.html"></iframe>
+        </div>
+    </div>
+
+    <script>
+        let current = 1;
+        const total = 8;
+        const view = document.getElementById('slide-viewport');
+        const container = document.getElementById('slide-frame-container');
+
+        // Function to change slides
+        function move(dir) {
+            let next = current + dir;
+            if (next >= 1 && next <= total) {
+                current = next;
+                view.src = `slides/slide${current}.html`;
+                console.log(`Viewing Slide: ${current}`);
+            }
+        }
+
+        // Logic to perfectly fit the 1280x720 box into any screen size
+        function scaleToFit() {
+            const winW = window.innerWidth;
+            const winH = window.innerHeight;
+            
+            // Calculate ratio
+            const scaleX = winW / 1280;
+            const scaleY = winH / 720;
+            
+            // Use the smaller ratio to ensure the slide is never cut off
+            const s = Math.min(scaleX, scaleY);
+            
+            container.style.transform = `scale(${s})`;
+        }
+
+        // Event Listeners
+        window.addEventListener('resize', scaleToFit);
+        
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                move(1);
+            }
+            if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+                move(-1);
+            }
+        });
+
+        // Initialize
+        scaleToFit();
+    </script>
+</body>
+</html>

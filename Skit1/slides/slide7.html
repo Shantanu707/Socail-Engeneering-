@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Key Takeaways</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+body {
+margin: 0;
+padding: 0;
+width: 1280px;
+height: 720px;
+overflow: hidden;
+font-family: 'Montserrat', sans-serif;
+background-color: #0f172a; /* Slate 900 */
+}
+.tech-font {
+font-family: 'Roboto Mono', monospace;
+}
+/* Center icon composition */
+.center-visual {
+position: relative;
+width: 200px;
+height: 200px;
+display: flex;
+justify-content: center;
+align-items: center;
+margin: 0 auto 3rem auto;
+}
+.heart-bg {
+font-size: 10rem;
+color: #1e293b;
+text-shadow: 0 0 30px rgba(59, 130, 246, 0.1);
+position: absolute;
+z-index: 1;
+}
+.lock-fg {
+font-size: 5rem;
+color: #3b82f6;
+z-index: 2;
+filter: drop-shadow(0 0 10px rgba(0,0,0,0.8));
+position: relative;
+}
+.lock-fg::after {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 80px;
+height: 80px;
+background-color: #0f172a;
+border-radius: 12px;
+z-index: -1;
+}
+/* List Styling */
+.takeaway-list {
+display: flex;
+flex-direction: column;
+gap: 1.5rem;
+max-width: 800px;
+margin: 0 auto;
+}
+.takeaway-item {
+background-color: #1e293b;
+border: 1px solid #334155;
+padding: 1.5rem 2rem;
+border-radius: 0.75rem;
+display: flex;
+align-items: center;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+}
+.takeaway-item:hover {
+border-color: #3b82f6;
+transform: translateX(10px);
+background-color: #26354f;
+}
+.takeaway-item::before {
+content: '';
+position: absolute;
+left: 0;
+top: 0;
+height: 100%;
+width: 6px;
+background-color: #334155;
+transition: background-color 0.3s;
+}
+.takeaway-item:hover::before {
+background-color: #3b82f6;
+}
+.item-number {
+font-family: 'Roboto Mono', monospace;
+font-size: 1.5rem;
+font-weight: bold;
+color: #475569;
+margin-right: 1.5rem;
+min-width: 40px;
+}
+.takeaway-item:hover .item-number {
+color: #60a5fa;
+}
+.item-text {
+font-size: 1.25rem;
+color: #e2e8f0;
+font-weight: 500;
+}
+.highlight-text {
+color: #60a5fa;
+font-weight: 700;
+}
+/* Background grid */
+.bg-grid {
+background-image:
+linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+background-size: 40px 40px;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+}
+/* Decorative circles */
+.circle-decor {
+position: absolute;
+border-radius: 50%;
+border: 1px solid rgba(59, 130, 246, 0.1);
+z-index: 0;
+}
+</style>
+</head>
+<body class="flex flex-col text-white relative overflow-hidden">
+<!-- Background Elements -->
+<div class="bg-grid"></div>
+<div class="circle-decor" style="width: 600px; height: 600px; top: -100px; right: -100px;"></div>
+<div class="circle-decor" style="width: 400px; height: 400px; bottom: -50px; left: -50px;"></div>
+<!-- Main Content Container -->
+<div class="z-10 w-full h-full flex flex-col items-center justify-center p-12">
+<!-- Header Section -->
+<div class="text-center mb-8 relative">
+<div class="inline-flex items-center space-x-2 text-blue-400 mb-2 bg-blue-900/20 px-4 py-1 rounded-full border border-blue-500/20">
+<i class="fas fa-lightbulb text-yellow-400"></i>
+<p class="tech-font text-xs tracking-widest uppercase font-bold">Summary & Conclusion</p>
+</div>
+<h1 class="text-5xl font-black text-white tracking-tight">Key Takeaways</h1>
+<div class="w-24 h-1 bg-blue-500 mx-auto mt-4 rounded-full"></div>
+</div>
+<!-- Central Visual Icon -->
+<div class="center-visual">
+<i class="fas fa-heart heart-bg"></i>
+<i class="fas fa-lock lock-fg"></i>
+<!-- Connection lines decoration -->
+<div class="absolute w-full h-full border border-blue-500/20 rounded-full animate-pulse" style="width: 240px; height: 240px;"></div>
+</div>
+<!-- Takeaways List -->
+<div class="takeaway-list w-full">
+<!-- Item 1 -->
+<div class="takeaway-item">
+<div class="item-number">01</div>
+<div class="flex-1">
+<p class="item-text">Emotional pressure is a <span class="highlight-text text-red-400">weapon</span> used to bypass logic.</p>
+</div>
+<i class="fas fa-exclamation-triangle text-gray-600 text-xl"></i>
+</div>
+<!-- Item 2 -->
+<div class="takeaway-item">
+<div class="item-number">02</div>
+<div class="flex-1">
+<p class="item-text"><span class="highlight-text text-green-400">Verification</span> must never be skipped, no matter the story.</p>
+</div>
+<i class="fas fa-check-double text-gray-600 text-xl"></i>
+</div>
+<!-- Item 3 -->
+<div class="takeaway-item">
+<div class="item-number">03</div>
+<div class="flex-1">
+<p class="item-text">Be <span class="highlight-text text-blue-400">empathetic</span>, but keep the door secure.</p>
+</div>
+<i class="fas fa-user-shield text-gray-600 text-xl"></i>
+</div>
+<!-- Item 4 -->
+<div class="takeaway-item">
+<div class="item-number">04</div>
+<div class="flex-1">
+<p class="item-text">One emotional call can lead to a <span class="highlight-text text-purple-400">real cyberattack</span>.</p>
+</div>
+<i class="fas fa-network-wired text-gray-600 text-xl"></i>
+</div>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 tech-font text-sm">
+07 / 08
+</div>
+</body>
+</html>

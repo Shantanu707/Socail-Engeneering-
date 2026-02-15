@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emotional Social Engineering Title Slide</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+body {
+margin: 0;
+padding: 0;
+width: 1280px;
+height: 720px;
+overflow: hidden;
+font-family: 'Montserrat', sans-serif;
+background-color: #0f172a; /* Slate 900 */
+}
+/* Cybersecurity Grid Pattern */
+.bg-grid {
+background-image:
+linear-gradient(rgba(30, 41, 59, 0.8) 1px, transparent 1px),
+linear-gradient(90deg, rgba(30, 41, 59, 0.8) 1px, transparent 1px);
+background-size: 40px 40px;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0.2;
+z-index: 1;
+}
+/* Floating Icons Background */
+.floating-icon {
+position: absolute;
+color: rgba(59, 130, 246, 0.1); /* Blue-500 with low opacity */
+z-index: 0;
+}
+.main-content {
+position: relative;
+z-index: 10;
+}
+.cyber-border {
+border: 1px solid rgba(59, 130, 246, 0.3);
+box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+.glitch-effect {
+position: relative;
+}
+.accent-line {
+height: 4px;
+background-color: #3b82f6;
+width: 100px;
+margin-bottom: 1.5rem;
+}
+.tech-font {
+font-family: 'Roboto Mono', monospace;
+}
+</style>
+</head>
+<body class="flex flex-col justify-center items-center text-white relative">
+<!-- Background Grid -->
+<div class="bg-grid"></div>
+<!-- Background Decorative Icons -->
+<i class="fas fa-lock floating-icon text-9xl" style="top: 10%; left: 5%; transform: rotate(-15deg);"></i>
+<i class="fas fa-mobile-alt floating-icon text-9xl" style="bottom: 15%; right: 10%; transform: rotate(15deg);"></i>
+<i class="fas fa-shield-alt floating-icon text-8xl" style="top: 20%; right: 25%; opacity: 0.05;"></i>
+<i class="fas fa-user-secret floating-icon text-8xl" style="bottom: 25%; left: 20%; opacity: 0.05;"></i>
+<!-- Code Rain decoration (static representation) -->
+<div class="absolute top-0 right-0 h-full w-1/3 opacity-10 bg-blue-900 z-0" style="clip-path: polygon(20% 0, 100% 0, 100% 100%, 0% 100%);"></div>
+<!-- Main Content Container -->
+<div class="main-content flex flex-col items-start max-w-4xl p-12 bg-gray-900 bg-opacity-80 rounded-xl cyber-border backdrop-filter backdrop-blur-sm">
+<!-- Decoration Line -->
+<div class="accent-line shadow-[0_0_10px_#3b82f6]"></div>
+<!-- Topic Tag -->
+<div class="mb-6 flex items-center space-x-2 text-blue-400">
+<i class="fas fa-shield-virus"></i>
+<p class="tech-font text-sm tracking-widest uppercase font-bold">Cybersecurity Awareness Training</p>
+</div>
+<!-- Main Title -->
+<h1 class="text-6xl font-extrabold leading-tight mb-6 tracking-tight text-transparent bg-clip-text" style="color: white; text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);">
+Emotional Social <br/>
+<span class="text-blue-500">Engineering</span>
+</h1>
+<!-- Subtitle Area -->
+<div class="flex items-start space-x-4 mb-8">
+<div class="h-16 w-1 bg-red-500 rounded-full"></div>
+<div>
+<h2 class="text-3xl font-light text-gray-200 mb-2">Case Study & Lessons</h2>
+<p class="text-xl text-gray-400 italic">"Empathy can be exploited — always verify first"</p>
+</div>
+</div>
+<!-- Footer Info -->
+<div class="mt-8 flex items-center space-x-6 text-sm text-gray-500 tech-font border-t border-gray-700 pt-6 w-full">
+<div class="flex items-center">
+<i class="far fa-calendar-alt mr-2"></i>
+<p>2026-02-15</p>
+</div>
+<div class="flex items-center">
+<i class="fas fa-layer-group mr-2"></i>
+<p>Security Protocols v2.0</p>
+</div>
+<div class="flex items-center text-red-400">
+<i class="fas fa-exclamation-triangle mr-2"></i>
+<p>Confidential Training Material</p>
+</div>
+</div>
+</div>
+<!-- Visual Icon Group (Right Side Focus) -->
+<div class="absolute right-20 top-1/2 transform -translate-y-1/2 z-10 flex flex-col items-center justify-center space-y-4">
+<div class="relative">
+<div class="absolute inset-0 bg-blue-500 blur-xl opacity-20 rounded-full"></div>
+<div class="bg-gray-800 p-6 rounded-full border border-blue-500 shadow-lg relative z-10">
+<i class="fas fa-lock text-4xl text-blue-400"></i>
+</div>
+</div>
+<div class="h-16 w-0.5 bg-blue-500 opacity-50"></div>
+<div class="relative">
+<div class="absolute inset-0 bg-red-500 blur-xl opacity-20 rounded-full"></div>
+<div class="bg-gray-800 p-6 rounded-full border border-red-500 shadow-lg relative z-10">
+<i class="fas fa-phone-alt text-4xl text-red-400"></i>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Case Study Scenario 1: Wrong Handling</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+body {
+margin: 0;
+padding: 0;
+width: 1280px;
+height: 720px;
+overflow: hidden;
+font-family: 'Montserrat', sans-serif;
+background-color: #0f172a; /* Slate 900 */
+}
+.tech-font {
+font-family: 'Roboto Mono', monospace;
+}
+/* Phone Container styling */
+.phone-mockup {
+width: 320px;
+height: 600px;
+background-color: #1e293b;
+border: 12px solid #334155;
+border-radius: 40px;
+position: relative;
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+overflow: hidden;
+}
+.phone-screen {
+background-color: #0f172a;
+height: 100%;
+width: 100%;
+position: relative;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding-top: 40px;
+}
+/* Notched effect */
+.phone-notch {
+position: absolute;
+top: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 120px;
+height: 25px;
+background-color: #334155;
+border-bottom-left-radius: 12px;
+border-bottom-right-radius: 12px;
+z-index: 20;
+}
+/* Alert Pulse Effect (Static representation) */
+.alert-pulse {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 100%;
+height: 100%;
+border: 4px solid #ef4444;
+opacity: 0.5;
+z-index: 5;
+pointer-events: none;
+}
+.warning-overlay {
+background-color: rgba(239, 68, 68, 0.15);
+border: 1px solid rgba(239, 68, 68, 0.5);
+}
+/* Card Styling */
+.content-card {
+background-color: #1e293b;
+border-left: 4px solid #ef4444; /* Red for warning */
+padding: 1.5rem;
+margin-bottom: 1.5rem;
+transition: transform 0.2s ease;
+}
+.content-card:hover {
+transform: translateX(10px);
+background-color: #26354f;
+}
+.icon-box {
+width: 50px;
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+background-color: rgba(239, 68, 68, 0.1);
+border-radius: 8px;
+color: #ef4444;
+margin-right: 1rem;
+}
+/* Background grid */
+.bg-grid {
+background-image:
+linear-gradient(rgba(239, 68, 68, 0.05) 1px, transparent 1px),
+linear-gradient(90deg, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
+background-size: 50px 50px;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+}
+.diagonal-stripes {
+background-color: #2c1a1a;
+opacity: 0.8;
+background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, #451a1a 10px, #451a1a 20px);
+}
+</style>
+</head>
+<body class="flex items-center justify-center text-white relative">
+<!-- Background Grid -->
+<div class="bg-grid"></div>
+<!-- Red ambient light overlay (simulated with solid div) -->
+<div class="absolute top-0 right-0 w-1/2 h-full bg-red-900 opacity-5 z-0"></div>
+<!-- Main Container -->
+<div class="z-10 w-full max-w-7xl px-12 grid grid-cols-12 gap-8 h-full items-center">
+<!-- Left Column: Text Content (7 cols) -->
+<div class="col-span-7 flex flex-col justify-center h-full pr-8">
+<div class="mb-6 flex items-center space-x-3 text-red-400">
+<i class="fas fa-exclamation-triangle"></i>
+<p class="tech-font text-sm tracking-widest uppercase font-bold">Scenario 01: Incorrect Handling</p>
+</div>
+<h1 class="text-6xl font-black leading-tight mb-2 text-white">
+The Emotional <br/>
+<span class="text-red-500">Trap</span>
+</h1>
+<p class="text-xl text-gray-400 mb-10 border-l-2 border-gray-700 pl-4 italic">
+When feelings override the firewall, security fails.
+</p>
+<!-- Bullet Points -->
+<div class="space-y-4">
+<!-- Point 1 -->
+<div class="content-card flex items-start">
+<div class="icon-box flex-shrink-0">
+<i class="fas fa-sad-tear text-2xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Crying, Urgency & Fear</h3>
+<p class="text-sm text-gray-400">Attacker creates a high-pressure environment using intense emotions to destabilize the victim's judgment.</p>
+</div>
+</div>
+<!-- Point 2 -->
+<div class="content-card flex items-start">
+<div class="icon-box flex-shrink-0">
+<i class="fas fa-user-shield text-2xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Empathy Overrides Protocol</h3>
+<p class="text-sm text-gray-400">The desire to "help" a colleague in distress causes the victim to skip mandatory identity checks.</p>
+</div>
+</div>
+<!-- Point 3 -->
+<div class="content-card flex items-start">
+<div class="icon-box flex-shrink-0">
+<i class="fas fa-unlock text-2xl"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white mb-1">Unverified Password Reset</h3>
+<p class="text-sm text-gray-400">Access credentials are handed over without verification, leading to an immediate system breach.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual (5 cols) -->
+<div class="col-span-5 flex flex-col items-center justify-center h-full relative">
+<!-- Phone Mockup -->
+<div class="phone-mockup transform rotate-3 hover:rotate-0 transition duration-500">
+<div class="phone-notch"></div>
+<div class="phone-screen relative">
+<!-- Red warning overlay -->
+<div class="alert-pulse"></div>
+<!-- Caller UI -->
+<div class="mt-16 mb-8 flex flex-col items-center">
+<div class="w-24 h-24 bg-gray-700 rounded-full flex items-center justify-center mb-4 border-2 border-red-500 relative">
+<i class="fas fa-user text-4xl text-gray-400"></i>
+<div class="absolute -bottom-2 -right-2 bg-red-600 w-8 h-8 rounded-full flex items-center justify-center border-2 border-gray-900">
+<i class="fas fa-exclamation text-white text-xs"></i>
+</div>
+</div>
+<p class="text-2xl text-white font-light">Divya (Finance)</p>
+<p class="text-red-400 tech-font text-xs mt-1 tracking-wider animate-pulse">CONNECTION UNVERIFIED</p>
+</div>
+<!-- Call Status -->
+<div class="text-center mb-10">
+<p class="text-gray-400 text-sm mb-2">04:12</p>
+<div class="warning-overlay px-4 py-2 rounded mx-4">
+<p class="text-red-500 text-xs font-bold uppercase"><i class="fas fa-lock-open mr-2"></i>Security Policy Violation</p>
+</div>
+</div>
+<!-- Action simulation -->
+<div class="w-full px-8 mb-8">
+<div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+<div class="flex justify-between items-center mb-2">
+<p class="text-xs text-gray-400 uppercase">Action</p>
+<i class="fas fa-key text-yellow-500"></i>
+</div>
+<p class="text-white font-mono text-sm">Reset_Password_Request</p>
+<div class="w-full bg-gray-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-red-500 w-full h-full"></div>
+</div>
+<p class="text-right text-red-400 text-xs mt-1 font-bold">EXECUTED</p>
+</div>
+</div>
+<!-- Buttons -->
+<div class="mt-auto mb-12 flex justify-center space-x-8 w-full px-8">
+<div class="w-16 h-16 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+<i class="fas fa-phone-slash text-white text-2xl"></i>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Warning Badges -->
+<div class="absolute top-1/4 -right-4 bg-red-600 text-white px-4 py-2 rounded font-bold shadow-lg transform rotate-12 z-20 border border-red-400">
+<i class="fas fa-ban mr-2"></i> PROTOCOL BREACH
+</div>
+<div class="absolute bottom-1/4 -left-8 bg-gray-900 text-red-500 px-4 py-2 rounded font-bold shadow-lg border border-red-500 transform -rotate-6 z-20">
+<i class="fas fa-skull-crossbones mr-2"></i> NO ID CHECK
+</div>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 tech-font text-sm">
+04 / 08
+</div>
+</body>
+</html>

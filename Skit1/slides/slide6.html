@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Handling Emotional Social Engineering Calls</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+body {
+margin: 0;
+padding: 0;
+width: 1280px;
+height: 720px;
+overflow: hidden;
+font-family: 'Montserrat', sans-serif;
+background-color: #0f172a; /* Slate 900 */
+}
+.tech-font {
+font-family: 'Roboto Mono', monospace;
+}
+/* Split Screen Backgrounds */
+.split-container {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+display: flex;
+z-index: 0;
+}
+.left-bg {
+width: 50%;
+height: 100%;
+background-color: rgba(6, 78, 59, 0.1); /* Green tint */
+border-right: 1px solid #334155;
+position: relative;
+}
+.right-bg {
+width: 50%;
+height: 100%;
+background-color: rgba(127, 29, 29, 0.1); /* Red tint */
+border-left: 1px solid #334155;
+position: relative;
+}
+/* Lists */
+.list-container {
+display: flex;
+flex-direction: column;
+gap: 1.25rem;
+margin-top: 2rem;
+}
+.item-card {
+background-color: #1e293b;
+padding: 1rem 1.5rem;
+border-radius: 0.5rem;
+display: flex;
+align-items: center;
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+position: relative;
+overflow: hidden;
+transition: transform 0.2s;
+}
+.item-card:hover {
+transform: translateY(-2px);
+}
+/* Do's Styling */
+.do-card {
+border-left: 4px solid #10b981;
+}
+.do-icon {
+background-color: rgba(16, 185, 129, 0.1);
+color: #10b981;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-right: 1rem;
+flex-shrink: 0;
+}
+/* Don'ts Styling */
+.dont-card {
+border-left: 4px solid #ef4444;
+}
+.dont-icon {
+background-color: rgba(239, 68, 68, 0.1);
+color: #ef4444;
+width: 40px;
+height: 40px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-right: 1rem;
+flex-shrink: 0;
+}
+/* Center Badge */
+.vs-badge {
+position: absolute;
+top: 55%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 80px;
+height: 80px;
+background-color: #0f172a;
+border: 4px solid #334155;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+z-index: 20;
+box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+.header-bg {
+background-color: #1e293b;
+border-bottom: 1px solid #334155;
+}
+/* Grid Pattern */
+.bg-grid {
+background-image:
+linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-size: 30px 30px;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0.5;
+z-index: -1;
+}
+</style>
+</head>
+<body class="text-white relative">
+<!-- Background Structure -->
+<div class="split-container">
+<div class="left-bg">
+<div class="bg-grid"></div>
+<!-- Large decorative icon -->
+<i class="fas fa-check-circle absolute bottom-10 left-10 text-9xl text-green-500 opacity-5"></i>
+</div>
+<div class="right-bg">
+<div class="bg-grid"></div>
+<!-- Large decorative icon -->
+<i class="fas fa-times-circle absolute bottom-10 right-10 text-9xl text-red-500 opacity-5"></i>
+</div>
+</div>
+<!-- Main Content Wrapper -->
+<div class="relative z-10 flex flex-col h-full">
+<!-- Header -->
+<div class="header-bg w-full py-6 px-12 flex justify-between items-center shadow-lg">
+<div>
+<div class="flex items-center space-x-3 text-blue-400 mb-1">
+<i class="fas fa-balance-scale"></i>
+<p class="tech-font text-xs tracking-widest uppercase font-bold">Best Practices Guide</p>
+</div>
+<h1 class="text-3xl font-bold text-white">Handling Emotional Social Engineering</h1>
+</div>
+<div class="bg-blue-900 bg-opacity-30 border border-blue-500/30 px-4 py-2 rounded text-blue-300 text-sm font-mono">
+<i class="fas fa-info-circle mr-2"></i>PROTOCOL REFERENCE: SEC-2026-B
+</div>
+</div>
+<!-- Split Content Area -->
+<div class="flex-1 grid grid-cols-2 relative">
+<!-- VS Badge -->
+<div class="vs-badge">
+<span class="font-black text-xl text-gray-500 italic">VS</span>
+</div>
+<!-- Left Column: Do's -->
+<div class="p-12 flex flex-col h-full">
+<div class="flex items-center mb-6">
+<div class="w-12 h-12 bg-green-900/50 rounded-lg flex items-center justify-center border border-green-500/50 mr-4
+shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+<i class="fas fa-check text-2xl text-green-400"></i>
+</div>
+<div>
+<h2 class="text-2xl font-bold text-green-400">The Do's</h2>
+<p class="text-green-200/50 text-sm">Recommended Actions</p>
+</div>
+</div>
+<div class="list-container">
+<div class="item-card do-card">
+<div class="do-icon"><i class="fas fa-user-tie"></i></div>
+<div>
+<h3 class="font-bold text-green-100">Stay Calm & Professional</h3>
+<p class="text-xs text-gray-400 mt-1">Maintain composure regardless of the caller's emotional state.</p>
+</div>
+</div>
+<div class="item-card do-card">
+<div class="do-icon"><i class="fas fa-id-badge"></i></div>
+<div>
+<h3 class="font-bold text-green-100">Always Verify Identity</h3>
+<p class="text-xs text-gray-400 mt-1">Use secondary channels (callback, directory) to confirm who they are.</p>
+</div>
+</div>
+<div class="item-card do-card">
+<div class="do-icon"><i class="fas fa-level-up-alt"></i></div>
+<div>
+<h3 class="font-bold text-green-100">Escalate if Caller Resists</h3>
+<p class="text-xs text-gray-400 mt-1">Involve a supervisor if the caller refuses standard procedures.</p>
+</div>
+</div>
+<div class="item-card do-card">
+<div class="do-icon"><i class="fas fa-hand-holding-heart"></i></div>
+<div>
+<h3 class="font-bold text-green-100">Show Empathy, Stick to Rules</h3>
+<p class="text-xs text-gray-400 mt-1">Acknowledge their distress without compromising security protocols.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Don'ts -->
+<div class="p-12 flex flex-col h-full">
+<div class="flex items-center mb-6 justify-end">
+<div class="text-right mr-4">
+<h2 class="text-2xl font-bold text-red-400">The Don'ts</h2>
+<p class="text-red-200/50 text-sm">Security Violations</p>
+</div>
+<div class="w-12 h-12 bg-red-900/50 rounded-lg flex items-center justify-center border border-red-500/50
+shadow-[0_0_15px_rgba(239,68,68,0.2)]">
+<i class="fas fa-times text-2xl text-red-400"></i>
+</div>
+</div>
+<div class="list-container">
+<div class="item-card dont-card">
+<div class="dont-icon"><i class="fas fa-heart-broken"></i></div>
+<div>
+<h3 class="font-bold text-red-100">Let Emotions Override Protocol</h3>
+<p class="text-xs text-gray-400 mt-1">Never allow guilt, fear, or sympathy to dictate security decisions.</p>
+</div>
+</div>
+<div class="item-card dont-card">
+<div class="dont-icon"><i class="fas fa-key"></i></div>
+<div>
+<h3 class="font-bold text-red-100">Reset Passwords Without Checks</h3>
+<p class="text-xs text-gray-400 mt-1">Changing credentials based solely on a phone call is a critical breach.</p>
+</div>
+</div>
+<div class="item-card dont-card">
+<div class="dont-icon"><i class="fas fa-forward"></i></div>
+<div>
+<h3 class="font-bold text-red-100">Bypass Rules Under Pressure</h3>
+<p class="text-xs text-gray-400 mt-1">Speed is the enemy of security. Take the time to verify.</p>
+</div>
+</div>
+<div class="item-card dont-card">
+<div class="dont-icon"><i class="fas fa-exclamation-circle"></i></div>
+<div>
+<h3 class="font-bold text-red-100">Assume Urgency = Legitimacy</h3>
+<p class="text-xs text-gray-400 mt-1">Attackers manufacture emergencies to force mistakes.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="absolute bottom-6 right-8 text-gray-600 tech-font text-sm">
+06 / 08
+</div>
+</div>
+</body>
+</html>

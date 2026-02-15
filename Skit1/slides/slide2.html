@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Definition: Social Engineering via Empathy</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+body {
+margin: 0;
+padding: 0;
+width: 1280px;
+height: 720px;
+overflow: hidden;
+font-family: 'Montserrat', sans-serif;
+background-color: #0f172a; /* Slate 900 */
+}
+.tech-font {
+font-family: 'Roboto Mono', monospace;
+}
+/* Custom Borders and Glows (No gradients) */
+.glow-text {
+text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+.icon-container {
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+width: 180px;
+height: 180px;
+background-color: #1e293b; /* Slate 800 */
+border: 2px solid #334155;
+border-radius: 50%;
+box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+}
+.connection-line {
+height: 4px;
+width: 100px;
+background-color: #475569;
+position: relative;
+}
+.connection-line::after {
+content: '';
+position: absolute;
+right: 0;
+top: -6px;
+width: 0;
+height: 0;
+border-top: 8px solid transparent;
+border-bottom: 8px solid transparent;
+border-left: 16px solid #475569;
+}
+.keyword-card {
+background-color: rgba(30, 41, 59, 0.6);
+border-left: 4px solid #3b82f6;
+padding: 1rem;
+margin-bottom: 1rem;
+}
+/* Decorative background elements using solid colors */
+.bg-circle {
+position: absolute;
+border-radius: 50%;
+background-color: #1e293b;
+opacity: 0.5;
+z-index: 0;
+}
+</style>
+</head>
+<body class="flex items-center justify-center text-white relative">
+<!-- Background Decorations -->
+<div class="bg-circle" style="width: 600px; height: 600px; top: -100px; right: -100px; opacity: 0.1;"></div>
+<div class="bg-circle" style="width: 300px; height: 300px; bottom: 50px; left: 50px; opacity: 0.1;"></div>
+<!-- Main Content Container -->
+<div class="z-10 w-full max-w-7xl px-12 grid grid-cols-2 gap-12 h-full items-center">
+<!-- Left Column: Text Content -->
+<div class="flex flex-col justify-center h-full">
+<div class="mb-6 flex items-center space-x-3 text-blue-400">
+<i class="fas fa-book-open"></i>
+<p class="tech-font text-sm tracking-widest uppercase font-bold">Concept Definition</p>
+</div>
+<h1 class="text-5xl font-extrabold leading-tight mb-8">
+What is Social Engineering <br/>
+<span class="text-blue-500">via Empathy?</span>
+</h1>
+<div class="text-xl text-gray-300 leading-relaxed mb-10">
+<p class="mb-6">
+Social engineering via empathy is the
+<span class="text-white font-bold border-b-2 border-red-500">manipulation of human emotions</span>
+to trick individuals into bypassing security protocols.
+</p>
+</div>
+<!-- Key Emotion Triggers -->
+<div class="space-y-4">
+<p class="tech-font text-gray-500 text-sm uppercase tracking-wider mb-2">Common Emotional Triggers:</p>
+<div class="flex items-center space-x-4">
+<div class="flex items-center bg-gray-800 px-4 py-3 rounded-lg border border-gray-700 w-full">
+<i class="fas fa-heart text-red-400 mr-3 text-xl"></i>
+<div>
+<p class="font-bold text-white">Compassion</p>
+<p class="text-xs text-gray-400">Desire to help others in distress</p>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center bg-gray-800 px-4 py-3 rounded-lg border border-gray-700 w-full">
+<i class="fas fa-exclamation-circle text-yellow-400 mr-3 text-xl"></i>
+<div>
+<p class="font-bold text-white">Urgency</p>
+<p class="text-xs text-gray-400">Pressure to act quickly without thinking</p>
+</div>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex items-center bg-gray-800 px-4 py-3 rounded-lg border border-gray-700 w-full">
+<i class="fas fa-skull-crossbones text-gray-400 mr-3 text-xl"></i>
+<div>
+<p class="font-bold text-white">Fear</p>
+<p class="text-xs text-gray-400">Afraid of consequences for not helping</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Visual Representation -->
+<div class="flex flex-col items-center justify-center h-full relative">
+<!-- Conceptual Visual -->
+<div class="relative flex items-center justify-center space-x-6 p-10 border border-gray-700 bg-gray-800 bg-opacity-30 rounded-3xl">
+<!-- Heart Icon (The Exploit) -->
+<div class="flex flex-col items-center">
+<div class="icon-container border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.3)]">
+<i class="fas fa-heart text-7xl text-red-500"></i>
+</div>
+<p class="mt-4 tech-font text-red-400 font-bold">EMOTION</p>
+</div>
+<!-- Connection Arrow -->
+<div class="flex flex-col items-center justify-center">
+<div class="connection-line bg-gray-500"></div>
+<div class="mt-2 bg-red-900 text-red-200 px-2 py-1 rounded text-xs font-bold uppercase tracking-wider">Bypasses</div>
+</div>
+<!-- Lock Icon (The Target) -->
+<div class="flex flex-col items-center">
+<div class="icon-container border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+<i class="fas fa-lock-open text-7xl text-blue-500"></i>
+</div>
+<p class="mt-4 tech-font text-blue-400 font-bold">PROTOCOL</p>
+</div>
+</div>
+<!-- Context Box -->
+<div class="mt-12 text-center max-w-md">
+<div class="bg-blue-900 bg-opacity-20 border border-blue-500/30 p-6 rounded-xl">
+<i class="fas fa-user-shield text-3xl text-blue-400 mb-3"></i>
+<p class="text-gray-300 italic text-lg">
+"The human element is often the weakest link in the security chain."
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Page Number -->
+<div class="absolute bottom-6 right-8 text-gray-600 tech-font text-sm">
+02 / 08
+</div>
+</body>
+</html>
